@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALYSA NISFI MAURAN — Portfolio</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-pastel-100 text-pastel-900 font-sans antialiased selection:bg-pastel-300 selection:text-pastel-900">
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 w-full bg-pastel-100/90 backdrop-blur-md border-b border-pastel-300 transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                
+                <!-- Brand Name -->
+                <a href="#home" class="flex items-center group">
+                    <span class="font-display font-bold text-base sm:text-lg tracking-tight text-pastel-900">
+                        <span class="text-pastel-600">ALYSA</span><span class="text-pastel-700">.</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-pastel-800">
+                    <a href="#about" data-i18n="nav_about" class="hover:text-pastel-900 transition-colors">Tentang Saya</a>
+                    <a href="#certificates" data-i18n="nav_certs" class="hover:text-pastel-900 transition-colors">Sertifikat</a>
+                    <a href="#skills" data-i18n="nav_skills" class="hover:text-pastel-900 transition-colors">Keahlian</a>
+                    <a href="#contact" data-i18n="nav_contact" class="hover:text-pastel-900 transition-colors">Kontak</a>
+                </nav>
+
+                <!-- Language Switcher & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <!-- Bilingual Toggle Pill (ID | EN) -->
+                    <div class="inline-flex items-center p-1 rounded-full bg-pastel-200 border border-pastel-300 shadow-inner" role="group" aria-label="Language Switcher">
+                        <button type="button" id="btn-id" onclick="setLanguage('id')" class="px-3 py-1 rounded-full text-xs font-bold transition-all bg-pastel-400 text-pastel-900 shadow-sm">
+                            ID
+                        </button>
+                        <button type="button" id="btn-en" onclick="setLanguage('en')" class="px-3 py-1 rounded-full text-xs font-bold transition-all text-pastel-800 hover:text-pastel-900">
+                            EN
+                        </button>
+                    </div>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl bg-pastel-200 border border-pastel-300 text-pastel-900 hover:bg-pastel-300 transition-colors" aria-label="Toggle Menu">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-pastel-100 border-b border-pastel-300 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#about" onclick="closeMobileMenu()" data-i18n="nav_about" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-pastel-900 hover:bg-pastel-200 transition-colors">Tentang Saya</a>
+            <a href="#certificates" onclick="closeMobileMenu()" data-i18n="nav_certs" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-pastel-900 hover:bg-pastel-200 transition-colors">Sertifikat</a>
+            <a href="#skills" onclick="closeMobileMenu()" data-i18n="nav_skills" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-pastel-900 hover:bg-pastel-200 transition-colors">Keahlian</a>
+            <a href="#contact" onclick="closeMobileMenu()" data-i18n="nav_contact" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-pastel-900 hover:bg-pastel-200 transition-colors">Kontak</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== HERO SECTION (CENTERED) ==================== -->
+        <section id="home" class="relative overflow-hidden pt-12 pb-20 sm:pt-20 sm:pb-28 bg-pastel-100 bg-dot-pattern">
+            <!-- Soft Radial Glow Decoration -->
+            <div class="absolute inset-0 bg-gradient-to-b from-pastel-100/50 via-pastel-100/85 to-pastel-100 pointer-events-none"></div>
+            <div class="absolute top-10 left-1/2 -translate-x-1/2 w-72 h-72 sm:w-96 sm:h-96 bg-pastel-300/50 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative max-w-4xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center">
+                
+                <!-- Welcome Greeting (Diatas Foto Profil) -->
+                <p data-i18n="hero_welcome" class="text-sm sm:text-base font-bold uppercase tracking-[0.2em] text-pastel-700 mb-6">
+                    Selamat Datang di Portofolio Saya
+                </p>
+
+                <!-- Profile Picture -->
+                <div class="relative mb-6 group">
+                    <div class="absolute -inset-2 rounded-2xl bg-gradient-to-tr from-pastel-400 via-pastel-200 to-pastel-400 opacity-85 blur-sm group-hover:opacity-100 transition-opacity"></div>
+                    <div class="relative w-36 h-36 sm:w-44 sm:h-44 aspect-square rounded-2xl p-1.5 bg-pastel-50 border-2 border-pastel-400 shadow-soft overflow-hidden">
+                        <img 
+                            src="prof.jpeg" 
+                            alt="Foto Profil Alysa Nisfi Mauran" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/400x400/FEF08A/3B2C0A?text=prof.jpeg';"
+                            class="w-full h-full object-cover rounded-xl transition-transform duration-500 group-hover:scale-105"
+                        >
+                    </div>
+                </div>
+
+                <!-- Main Name -->
+                <h1 class="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl tracking-tight text-pastel-900 leading-tight mb-4">
+                    <span class="text-pastel-500 alysa-highlight">ALYSA</span> NISFI MAURAN
+                </h1>
+
+                <!-- Role Subtitle Pills -->
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-8">
+                    <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-pastel-200 border border-pastel-300 text-xs sm:text-sm font-semibold text-pastel-900 shadow-sm">
+                        <i data-lucide="network" class="w-4 h-4 text-pastel-700"></i>
+                        <span data-i18n="role_tjkt">Pelajar Jurusan TJKT</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-pastel-200 border border-pastel-300 text-xs sm:text-sm font-semibold text-pastel-900 shadow-sm">
+                        <i data-lucide="flag" class="w-4 h-4 text-pastel-700"></i>
+                        <span data-i18n="role_paskibra">Ekstrakurikuler Paskibra</span>
+                    </span>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                    <a href="#about" class="px-6 py-3 rounded-2xl bg-pastel-400 hover:bg-pastel-500 text-pastel-900 border border-pastel-500/40 font-bold text-sm shadow-soft transition-all hover:-translate-y-0.5 flex items-center gap-2">
+                        <span data-i18n="cta_explore">Kenali Saya Lebih Dekat</span>
+                        <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#certificates" class="px-6 py-3 rounded-2xl bg-pastel-50 hover:bg-pastel-200 text-pastel-900 border border-pastel-300 font-bold text-sm shadow-card transition-all hover:-translate-y-0.5 flex items-center gap-2">
+                        <i data-lucide="award" class="w-4 h-4 text-pastel-700"></i>
+                        <span data-i18n="cta_certs">Lihat Sertifikat</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ABOUT ME SECTION ==================== -->
+        <section id="about" class="py-16 sm:py-20 bg-pastel-200/75 border-y border-pastel-300">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6">
+                <div class="text-center mb-8">
+                    <span data-i18n="about_tag" class="inline-block px-3.5 py-1 rounded-full bg-pastel-300 text-pastel-900 text-xs font-bold uppercase tracking-wider mb-2">
+                        Profil Singkat
+                    </span>
+                    <h2 data-i18n="about_title" class="font-display font-bold text-2xl sm:text-3xl text-pastel-900">
+                        Tentang Saya
+                    </h2>
+                </div>
+
+                <!-- About Card -->
+                <div class="bg-gradient-to-br from-pastel-50 to-pastel-100 rounded-3xl p-6 sm:p-10 border border-pastel-300 shadow-card relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-pastel-300/40 rounded-bl-full pointer-events-none"></div>
+                    
+                    <div class="relative flex flex-col md:flex-row items-center gap-6 sm:gap-8">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-pastel-200 border border-pastel-300 flex items-center justify-center shrink-0 text-pastel-700 shadow-sm">
+                            <i data-lucide="user-check" class="w-8 h-8 sm:w-10 sm:h-10"></i>
+                        </div>
+                        <div class="text-center md:text-left">
+                            <p data-i18n="about_desc" class="text-base sm:text-lg leading-relaxed text-pastel-800 font-medium">
+                                Saya pelajar di SMKN 1 Kota Blitar jurusan TJKT (Teknik Jaringan Komputer dan Telekomunikasi) dan aktif di ekstrakurikuler Paskibra di SMKN 1 Kota Blitar.
+                            </p>
+                            <div class="mt-5 pt-5 border-t border-pastel-200 flex flex-wrap justify-center md:justify-start gap-4 text-xs sm:text-sm text-pastel-900 font-semibold">
+                                <span class="flex items-center gap-1.5">
+                                    <i data-lucide="graduation-cap" class="w-4 h-4 text-pastel-700"></i>
+                                    SMKN 1 Kota Blitar
+                                </span>
+                                <span class="flex items-center gap-1.5">
+                                    <i data-lucide="cpu" class="w-4 h-4 text-pastel-700"></i>
+                                    TJKT (Teknik Jaringan Komputer & Telekomunikasi)
+                                </span>
+                                <span class="flex items-center gap-1.5">
+                                    <i data-lucide="shield-check" class="w-4 h-4 text-pastel-700"></i>
+                                    Paskibra
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CERTIFICATES SECTION ==================== -->
+        <section id="certificates" class="py-16 sm:py-24 bg-pastel-100">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Section Header -->
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span data-i18n="certs_tag" class="inline-block px-3.5 py-1 rounded-full bg-pastel-200 border border-pastel-300 text-pastel-900 text-xs font-bold uppercase tracking-wider mb-2">
+                        Pencapaian & Kompetensi
+                    </span>
+                    <h2 data-i18n="certs_title" class="font-display font-bold text-2xl sm:text-4xl text-pastel-900 mb-3">
+                        Sertifikat
+                    </h2>
+                    <p data-i18n="certs_subtitle" class="text-sm sm:text-base text-pastel-800">
+                        Klik pada gambar sertifikat untuk memperbesar dan melihat detail dokumen.
+                    </p>
+                </div>
+
+                <!-- 1. SERTIFIKAT UTK (Featured) -->
+                <div class="mb-16">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-pastel-300 border border-pastel-400 flex items-center justify-center text-pastel-900 shadow-sm">
+                            <i data-lucide="file-badge-2" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 data-i18n="utk_title" class="font-display font-bold text-xl sm:text-2xl text-pastel-900">
+                                Sertifikat UTK
+                            </h3>
+                            <p data-i18n="utk_desc" class="text-xs sm:text-sm text-pastel-800">
+                                Uji Terampil Kejuruan / Kompetensi Keahlian TJKT
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="max-w-2xl mx-auto">
+                        <div onclick="openLightbox('sertifutk.jpeg', getTranslation('utk_title'))" class="group cursor-pointer bg-pastel-50 rounded-3xl p-4 sm:p-5 border-2 border-pastel-300 hover:border-pastel-500 shadow-card hover:shadow-soft transition-all">
+                            <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-pastel-200 border border-pastel-300">
+                                <img 
+                                    src="sertifutk.jpeg" 
+                                    alt="Sertifikat UTK Alysa Nisfi Mauran" 
+                                    onerror="this.onerror=null; this.src='https://placehold.co/800x600/FEF08A/3B2C0A?text=sertifutk.jpeg';"
+                                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                >
+                                <div class="absolute inset-0 bg-pastel-900/0 group-hover:bg-pastel-900/20 transition-colors flex items-center justify-center">
+                                    <span class="opacity-0 group-hover:opacity-100 transition-opacity px-4 py-2 rounded-full bg-pastel-100 border border-pastel-300 text-pastel-900 text-xs font-bold shadow-md flex items-center gap-1.5">
+                                        <i data-lucide="zoom-in" class="w-4 h-4 text-pastel-700"></i>
+                                        <span data-i18n="view_zoom">Perbesar Sertifikat</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex items-center justify-between px-1">
+                                <div>
+                                    <h4 data-i18n="utk_card_title" class="font-display font-bold text-base sm:text-lg text-pastel-900">
+                                        Sertifikat Uji Terampil Kejuruan (UTK)
+                                    </h4>
+                                    <p class="text-xs text-pastel-800 mt-0.5">SMKN 1 Kota Blitar • TJKT</p>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-pastel-300 text-pastel-900 text-xs font-bold">
+                                    UTK
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. SERTIFIKAT LOMBA KREASI BARIS BERBARIS PASKIBRA (6 Certificates) -->
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-pastel-300 border border-pastel-400 flex items-center justify-center text-pastel-900 shadow-sm">
+                            <i data-lucide="trophy" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 data-i18n="paskibra_certs_title" class="font-display font-bold text-xl sm:text-2xl text-pastel-900">
+                                Sertifikat Lomba Kreasi Baris Berbaris (Paskibra)
+                            </h3>
+                            <p data-i18n="paskibra_certs_desc" class="text-xs sm:text-sm text-pastel-800">
+                                Dokumentasi penghargaan kejuaraan LKBB bersama tim Paskibra SMKN 1 Kota Blitar
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Responsive Grid for 6 Certificates -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        
+                        <!-- Sertifikat 1: sertifpas.jpeg -->
+                        <div onclick="openLightbox('sertifpas.jpeg', getTranslation('lkbb_1'))" class="group cursor-pointer bg-pastel-50 rounded-3xl p-4 border border-pastel-300 hover:border-pastel-500 shadow-card hover:shadow-soft transition-all flex flex-col">
+                            <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-pastel-200 border border-pastel-300">
+                                <img 
+                                    src="sertifpas.jpeg" 
+                                    alt="Sertifikat LKBB Paskibra 1" 
+                                    onerror="this.onerror=null; this.src='https://placehold.co/600x450/FEF08A/3B2C0A?text=sertifpas.jpeg';"
+                                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                >
+                                <div class="absolute inset-0 bg-pastel-900/0 group-hover:bg-pastel-900/20 transition-colors flex items-center justify-center">
+                                    <span class="opacity-0 group-hover:opacity-100 transition-opacity p-2.5 rounded-full bg-pastel-100 border border-pastel-300 text-pastel-900 shadow-md">
+                                        <i data-lucide="zoom-in" class="w-5 h-5 text-pastel-700"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="mt-3.5 px-1 flex items-center justify-between">
+                                <h4 data-i18n="lkbb_1" class="font-display font-bold text-sm sm:text-base text-pastel-900">
+                                    Sertifikat LKBB Paskibra #1
+                                </h4>
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pastel-200 text-pastel-900 border border-pastel-300">01</span>
+                            </div>
+                        </div>
+
+                        <!-- Sertifikat 2: sertifpas1.jpeg -->
+                        <div onclick="openLightbox('sertifpas1.jpeg', getTranslation('lkbb_2'))" class="group cursor-pointer bg-pastel-50 rounded-3xl p-4 border border-pastel-300 hover:border-pastel-500 shadow-card hover:shadow-soft transition-all flex flex-col">
+                            <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-pastel-200 border border-pastel-300">
+                                <img 
+                                    src="sertifpas1.jpeg" 
+                                    alt="Sertifikat LKBB Paskibra 2" 
+                                    onerror="this.onerror=null; this.src='https://placehold.co/600x450/FEF08A/3B2C0A?text=sertifpas1.jpeg';"
+                                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                >
+                                <div class="absolute inset-0 bg-pastel-900/0 group-hover:bg-pastel-900/20 transition-colors flex items-center justify-center">
+                                    <span class="opacity-0 group-hover:opacity-100 transition-opacity p-2.5 rounded-full bg-pastel-100 border border-pastel-300 text-pastel-900 shadow-md">
+                                        <i data-lucide="zoom-in" class="w-5 h-5 text-pastel-700"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="mt-3.5 px-1 flex items-center justify-between">
+                                <h4 data-i18n="lkbb_2" class="font-display font-bold text-sm sm:text-base text-pastel-900">
+                                    Sertifikat LKBB Paskibra #2
+                                </h4>
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pastel-200 text-pastel-900 border border-pastel-300">02</span>
+                            </div>
+                        </div>
+
+                        <!-- Sertifikat 3: sertifpas2.jpeg -->
+                        <div onclick="openLightbox('sertifpas2.jpeg', getTranslation('lkbb_3'))" class="group cursor-pointer bg-pastel-50 rounded-3xl p-4 border border-pastel-300 hover:border-pastel-500 shadow-card hover:shadow-soft transition-all flex flex-col">
+                            <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-pastel-200 border border-pastel-300">
+                                <img 
+                                    src="sertifpas2.jpeg" 
+                                    alt="Sertifikat LKBB Paskibra 3" 
+                                    onerror="this.onerror=null; this.src='https://placehold.co/600x450/FEF08A/3B2C0A?text=sertifpas2.jpeg';"
+                                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                >
+                                <div class="absolute inset-0 bg-pastel-900/0 group-hover:bg-pastel-900/20 transition-colors flex items-center justify-center">
+                                    <span class="opacity-0 group-hover:opacity-100 transition-opacity p-2.5 rounded-full bg-pastel-100 border border-pastel-300 text-pastel-900 shadow-md">
+                                        <i data-lucide="zoom-in" class="w-5 h-5 text-pastel-700"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="mt-3.5 px-1 flex items-center justify-between">
+                                <h4 data-i18n="lkbb_3" class="font-display font-bold text-sm sm:text-base text-pastel-900">
+                                    Sertifikat LKBB Paskibra #3
+                                </h4>
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pastel-200 text-pastel-900 border border-pastel-300">03</span>
+                            </div>
+                        </div>
+
+                        <!-- Sertifikat 4: sertifpas3.jpeg -->
+                        <div onclick="openLightbox('sertifpas3.jpeg', getTranslation('lkbb_4'))" class="group cursor-pointer bg-pastel-50 rounded-3xl p-4 border border-pastel-300 hover:border-pastel-500 shadow-card hover:shadow-soft transition-all flex flex-col">
+                            <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-pastel-200 border border-pastel-300">
+                                <img 
+                                    src="sertifpas3.jpeg" 
+                                    alt="Sertifikat LKBB Paskibra 4" 
+                                    onerror="this.onerror=null; this.src='https://placehold.co/600x450/FEF08A/3B2C0A?text=sertifpas3.jpeg';"
+                                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                >
+                                <div class="absolute inset-0 bg-pastel-900/0 group-hover:bg-pastel-900/20 transition-colors flex items-center justify-center">
+                                    <span class="opacity-0 group-hover:opacity-100 transition-opacity p-2.5 rounded-full bg-pastel-100 border border-pastel-300 text-pastel-900 shadow-md">
+                                        <i data-lucide="zoom-in" class="w-5 h-5 text-pastel-700"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="mt-3.5 px-1 flex items-center justify-between">
+                                <h4 data-i18n="lkbb_4" class="font-display font-bold text-sm sm:text-base text-pastel-900">
+                                    Sertifikat LKBB Paskibra #4
+                                </h4>
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pastel-200 text-pastel-900 border border-pastel-300">04</span>
+                            </div>
+                        </div>
+
+                        <!-- Sertifikat 5: sertifpas4.jpeg -->
+                        <div onclick="openLightbox('sertifpas4.jpeg', getTranslation('lkbb_5'))" class="group cursor-pointer bg-pastel-50 rounded-3xl p-4 border border-pastel-300 hover:border-pastel-500 shadow-card hover:shadow-soft transition-all flex flex-col">
+                            <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-pastel-200 border border-pastel-300">
+                                <img 
+                                    src="sertifpas4.jpeg" 
+                                    alt="Sertifikat LKBB Paskibra 5" 
+                                    onerror="this.onerror=null; this.src='https://placehold.co/600x450/FEF08A/3B2C0A?text=sertifpas4.jpeg';"
+                                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                >
+                                <div class="absolute inset-0 bg-pastel-900/0 group-hover:bg-pastel-900/20 transition-colors flex items-center justify-center">
+                                    <span class="opacity-0 group-hover:opacity-100 transition-opacity p-2.5 rounded-full bg-pastel-100 border border-pastel-300 text-pastel-900 shadow-md">
+                                        <i data-lucide="zoom-in" class="w-5 h-5 text-pastel-700"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="mt-3.5 px-1 flex items-center justify-between">
+                                <h4 data-i18n="lkbb_5" class="font-display font-bold text-sm sm:text-base text-pastel-900">
+                                    Sertifikat LKBB Paskibra #5
+                                </h4>
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pastel-200 text-pastel-900 border border-pastel-300">05</span>
+                            </div>
+                        </div>
+
+                        <!-- Sertifikat 6: sertifpas5.jpeg -->
+                        <div onclick="openLightbox('sertifpas5.jpeg', getTranslation('lkbb_6'))" class="group cursor-pointer bg-pastel-50 rounded-3xl p-4 border border-pastel-300 hover:border-pastel-500 shadow-card hover:shadow-soft transition-all flex flex-col">
+                            <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-pastel-200 border border-pastel-300">
+                                <img 
+                                    src="sertifpas5.jpeg" 
+                                    alt="Sertifikat LKBB Paskibra 6" 
+                                    onerror="this.onerror=null; this.src='https://placehold.co/600x450/FEF08A/3B2C0A?text=sertifpas5.jpeg';"
+                                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                >
+                                <div class="absolute inset-0 bg-pastel-900/0 group-hover:bg-pastel-900/20 transition-colors flex items-center justify-center">
+                                    <span class="opacity-0 group-hover:opacity-100 transition-opacity p-2.5 rounded-full bg-pastel-100 border border-pastel-300 text-pastel-900 shadow-md">
+                                        <i data-lucide="zoom-in" class="w-5 h-5 text-pastel-700"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="mt-3.5 px-1 flex items-center justify-between">
+                                <h4 data-i18n="lkbb_6" class="font-display font-bold text-sm sm:text-base text-pastel-900">
+                                    Sertifikat LKBB Paskibra #6
+                                </h4>
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pastel-200 text-pastel-900 border border-pastel-300">06</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SKILLS SECTION (NO PERCENTAGES) ==================== -->
+        <section id="skills" class="py-16 sm:py-24 bg-pastel-200/75 border-y border-pastel-300">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Section Header -->
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span data-i18n="skills_tag" class="inline-block px-3.5 py-1 rounded-full bg-pastel-300 text-pastel-900 text-xs font-bold uppercase tracking-wider mb-2">
+                        Kemampuan & Kompetensi
+                    </span>
+                    <h2 data-i18n="skills_title" class="font-display font-bold text-2xl sm:text-4xl text-pastel-900 mb-3">
+                        Keahlian
+                    </h2>
+                    <p data-i18n="skills_subtitle" class="text-sm sm:text-base text-pastel-800">
+                        Kombinasi keterampilan teknis jaringan komputer (TJKT) dan karakter kepemimpinan dari kegiatan Paskibra.
+                    </p>
+                </div>
+
+                <!-- Two-Column Category Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                    
+                    <!-- Category 1: Technical Skills (TJKT) -->
+                    <div class="bg-pastel-50 rounded-3xl p-6 sm:p-8 border border-pastel-300 shadow-card">
+                        <div class="flex items-center gap-3.5 mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-pastel-300 border border-pastel-400 flex items-center justify-center text-pastel-900 shrink-0 shadow-sm">
+                                <i data-lucide="server" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 data-i18n="skill_cat_tech" class="font-display font-bold text-lg sm:text-xl text-pastel-900">
+                                    Keahlian Teknis (TJKT)
+                                </h3>
+                                <p data-i18n="skill_cat_tech_sub" class="text-xs text-pastel-800">
+                                    Jaringan Komputer & Telekomunikasi
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-pastel-100 border border-pastel-300 text-sm font-semibold text-pastel-900 hover:bg-pastel-200 transition-colors">
+                                <i data-lucide="router" class="w-4 h-4 text-pastel-700"></i>
+                                <span data-i18n="sk_t1">Konfigurasi Jaringan & MikroTik</span>
+                            </span>
+                            <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-pastel-100 border border-pastel-300 text-sm font-semibold text-pastel-900 hover:bg-pastel-200 transition-colors">
+                                <i data-lucide="cable" class="w-4 h-4 text-pastel-700"></i>
+                                <span data-i18n="sk_t2">Instalasi Kabel LAN & Fiber Optik</span>
+                            </span>
+                            <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-pastel-100 border border-pastel-300 text-sm font-semibold text-pastel-900 hover:bg-pastel-200 transition-colors">
+                                <i data-lucide="wrench" class="w-4 h-4 text-pastel-700"></i>
+                                <span data-i18n="sk_t3">Troubleshooting Hardware & OS</span>
+                            </span>
+                            <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-pastel-100 border border-pastel-300 text-sm font-semibold text-pastel-900 hover:bg-pastel-200 transition-colors">
+                                <i data-lucide="globe" class="w-4 h-4 text-pastel-700"></i>
+                                <span data-i18n="sk_t4">Administrasi Server Dasar</span>
+                            </span>
+                            <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-pastel-100 border border-pastel-300 text-sm font-semibold text-pastel-900 hover:bg-pastel-200 transition-colors">
+                                <i data-lucide="wifi" class="w-4 h-4 text-pastel-700"></i>
+                                <span data-i18n="sk_t5">Manajemen Jaringan Nirkabel (WLAN)</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Category 2: Soft Skills & Leadership (Paskibra) -->
+                    <div class="bg-pastel-50 rounded-3xl p-6 sm:p-8 border border-pastel-300 shadow-card">
+                        <div class="flex items-center gap-3.5 mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-pastel-300 border border-pastel-400 flex items-center justify-center text-pastel-900 shrink-0 shadow-sm">
+                                <i data-lucide="users" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 data-i18n="skill_cat_soft" class="font-display font-bold text-lg sm:text-xl text-pastel-900">
+                                    Soft Skills & Kepemimpinan
+                                </h3>
+                                <p data-i18n="skill_cat_soft_sub" class="text-xs text-pastel-800">
+                                    Pengalaman Organisasi & Paskibra
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-pastel-100 border border-pastel-300 text-sm font-semibold text-pastel-900 hover:bg-pastel-200 transition-colors">
+                                <i data-lucide="shield" class="w-4 h-4 text-pastel-700"></i>
+                                <span data-i18n="sk_s1">Kedisiplinan & Ketahanan Mental</span>
+                            </span>
+                            <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-pastel-100 border border-pastel-300 text-sm font-semibold text-pastel-900 hover:bg-pastel-200 transition-colors">
+                                <i data-lucide="handshake" class="w-4 h-4 text-pastel-700"></i>
+                                <span data-i18n="sk_s2">Kerja Sama & Kekompakan Tim</span>
+                            </span>
+                            <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-pastel-100 border border-pastel-300 text-sm font-semibold text-pastel-900 hover:bg-pastel-200 transition-colors">
+                                <i data-lucide="compass" class="w-4 h-4 text-pastel-700"></i>
+                                <span data-i18n="sk_s3">Peraturan Baris-Berbaris (PBB)</span>
+                            </span>
+                            <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-pastel-100 border border-pastel-300 text-sm font-semibold text-pastel-900 hover:bg-pastel-200 transition-colors">
+                                <i data-lucide="clock" class="w-4 h-4 text-pastel-700"></i>
+                                <span data-i18n="sk_s4">Manajemen Waktu & Tanggung Jawab</span>
+                            </span>
+                            <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-pastel-100 border border-pastel-300 text-sm font-semibold text-pastel-900 hover:bg-pastel-200 transition-colors">
+                                <i data-lucide="message-circle" class="w-4 h-4 text-pastel-700"></i>
+                                <span data-i18n="sk_s5">Komunikasi Efektif</span>
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONTACT SECTION (EMAIL & INSTAGRAM) ==================== -->
+        <section id="contact" class="py-16 sm:py-24 bg-pastel-100">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6">
+                
+                <div class="text-center mb-12">
+                    <span data-i18n="contact_tag" class="inline-block px-3.5 py-1 rounded-full bg-pastel-200 border border-pastel-300 text-pastel-900 text-xs font-bold uppercase tracking-wider mb-2">
+                        Hubungi Saya
+                    </span>
+                    <h2 data-i18n="contact_title" class="font-display font-bold text-2xl sm:text-4xl text-pastel-900 mb-3">
+                        Kontak
+                    </h2>
+                    <p data-i18n="contact_subtitle" class="text-sm sm:text-base text-pastel-800">
+                        Jangan ragu untuk terhubung atau berdiskusi melalui Email maupun Instagram.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    
+                    <!-- Email Card -->
+                    <div class="bg-pastel-50 rounded-3xl p-6 sm:p-8 border border-pastel-300 hover:border-pastel-500 shadow-card hover:shadow-soft transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-pastel-300 border border-pastel-400 flex items-center justify-center text-pastel-900 mb-5 shadow-sm">
+                                <i data-lucide="mail" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-pastel-900 mb-1">Email</h3>
+                            <p id="email-text" class="text-sm sm:text-base font-medium text-pastel-800 break-all mb-6">
+                                nisfimauran@gmail.com
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <a href="mailto:nisfimauran@gmail.com" class="flex-1 py-2.5 px-4 rounded-xl bg-pastel-400 hover:bg-pastel-500 text-pastel-900 font-bold text-xs sm:text-sm text-center transition-colors flex items-center justify-center gap-1.5 shadow-sm">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span data-i18n="btn_send_email">Kirim Email</span>
+                            </a>
+                            <button type="button" onclick="copyEmail()" class="py-2.5 px-3.5 rounded-xl bg-pastel-200 hover:bg-pastel-300 border border-pastel-300 text-pastel-900 font-bold text-xs sm:text-sm transition-colors flex items-center gap-1.5" title="Salin Email">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                                <span id="copy-label" data-i18n="btn_copy">Salin</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Instagram Card -->
+                    <div class="bg-pastel-50 rounded-3xl p-6 sm:p-8 border border-pastel-300 hover:border-pastel-500 shadow-card hover:shadow-soft transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-pastel-300 border border-pastel-400 flex items-center justify-center text-pastel-900 mb-5 shadow-sm">
+                                <i data-lucide="instagram" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-pastel-900 mb-1">Instagram</h3>
+                            <p class="text-sm sm:text-base font-medium text-pastel-800 mb-6">
+                                @awlshaa
+                            </p>
+                        </div>
+                        <div>
+                            <a href="https://www.instagram.com/awlshaa?lqvp=Zno3cndhN285MXRo" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-pastel-400 hover:bg-pastel-500 text-pastel-900 font-bold text-xs sm:text-sm text-center transition-colors flex items-center justify-center gap-1.5 shadow-sm">
+                                <span data-i18n="btn_visit_ig">Kunjungi Instagram</span>
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-pastel-200 border-t border-pastel-300 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+            <p class="font-display font-bold text-sm sm:text-base text-pastel-900 mb-1">
+                <span class="text-pastel-600">ALYSA</span> NISFI MAURAN
+            </p>
+            <p data-i18n="footer_text" class="text-xs sm:text-sm text-pastel-800">
+                &copy; 2026 Alysa Nisfi Mauran. Hak cipta dilindungi.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== LIGHTBOX MODAL FOR CERTIFICATES ==================== -->
+    <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-pastel-900/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6">
+        <div class="relative max-w-4xl w-full bg-pastel-100 rounded-3xl p-4 sm:p-6 border-2 border-pastel-300 shadow-2xl" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="lightbox-title" class="font-display font-bold text-base sm:text-xl text-pastel-900">
+                    Detail Sertifikat
+                </h3>
+                <button type="button" onclick="closeLightbox()" class="p-2 rounded-xl bg-pastel-200 hover:bg-pastel-300 text-pastel-900 transition-colors" aria-label="Tutup">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="rounded-2xl overflow-hidden bg-pastel-50 border border-pastel-300 max-h-[75vh] flex items-center justify-center">
+                <img id="lightbox-img" src="" alt="Preview Sertifikat" class="max-w-full max-h-[72vh] object-contain">
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

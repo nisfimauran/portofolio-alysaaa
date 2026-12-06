@@ -1,0 +1,28 @@
+/* Custom subtle background pattern */
+.bg-dot-pattern {
+    background-image: radial-gradient(#EAB308 1.25px, transparent 1.25px);
+    background-size: 24px 24px;
+}
+
+/* Text highlight for ALYSA */
+.alysa-highlight {
+    text-shadow: 0 1px 0 #A16207, 0 2px 8px rgba(234, 179, 8, 0.35);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #FEF9C3;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #FDE047;
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #FACC15;
+}
